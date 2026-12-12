@@ -1,0 +1,528 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 30px;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #667eea;
+}
+
+button {
+  padding: 12px 18px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #4c5dcc;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  color: #333;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #999;
+}
+
+li button {
+  background: #ff4d4d;
+}
+
+li button:hover {
+  background: #d93636;
+}
+
+@media (max-width: 480px) {
+  .container {
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #eef0ff;
+  border-radius: 8px;
+  color: #4c5dcc;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.stats p {
+  text-align: center;
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #eef0ff;
+  border-radius: 8px;
+  color: #4c5dcc;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  background: #764ba2;
+}
+
+.filters button:hover {
+  background: #59347c;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.actions button {
+  padding: 9px 12px;
+}
+
+.delete-btn {
+  background: #ff4d4d;
+}
+
+.delete-btn:hover {
+  background: #d93636;
+}
+
+.clear-btn {
+  width: 100%;
+  margin-top: 15px;
+  background: #e63946;
+}
+
+.clear-btn:hover {
+  background: #c1121f;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  padding: 15px;
+}
+/* Dashboard */
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin-top: -15px;
+  margin-bottom: 25px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  padding: 15px 8px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.stat-card h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.stat-card h2 {
+  font-size: 25px;
+}
+
+.total {
+  background: #e4eaff;
+  color: #4057bd;
+}
+
+.done {
+  background: #d9f8e8;
+  color: #16834b;
+}
+
+.pending {
+  background: #fff0d9;
+  color: #bd7515;
+}
+
+/* Progress Bar */
+
+.progress-section {
+  margin-bottom: 25px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #e5e5e5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 20px;
+  transition: width 0.4s;
+}
+
+/* Priority Overview */
+
+.section-title {
+  color: #333;
+  margin: 20px 0 12px;
+  font-size: 18px;
+}
+
+.priority-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.priority-box {
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.high-box {
+  background: #ffe0e0;
+  color: #d62828;
+}
+
+.medium-box {
+  background: #fff0cf;
+  color: #a66b00;
+}
+
+.low-box {
+  background: #d9f8e8;
+  color: #16834b;
+}
+
+/* Priority Tags */
+
+.priority-tag {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.priority-tag.high {
+  background: #ffe0e0;
+  color: #d62828;
+}
+
+.priority-tag.medium {
+  background: #fff0cf;
+  color: #a66b00;
+}
+
+.priority-tag.low {
+  background: #d9f8e8;
+  color: #16834b;
+}
+
+/* Input and Select */
+
+.input-area select {
+  padding: 12px 8px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat-card h3 {
+    font-size: 11px;
+  }
+
+  .priority-summary {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    flex-wrap: wrap;
+  }
+
+  .input-area {
+    flex-wrap: wrap;
+  }
+
+  .input-area input {
+    width: 100%;
+  }
+}
+/* Header and Theme Button */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  margin-bottom: 18px;
+}
+
+.theme-btn {
+  background: #333;
+  white-space: nowrap;
+}
+
+/* Overdue Summary */
+
+.overdue-summary {
+  background: #ffe0e0;
+  color: #d62828;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Task Details */
+
+.task-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.due-date {
+  font-size: 12px;
+  color: #666;
+}
+
+.overdue-date {
+  font-size: 12px;
+  color: #e63946;
+  font-weight: bold;
+}
+
+.cancel-btn {
+  background: #777;
+}
+
+/* Dark Mode */
+
+.container.dark-mode {
+  background: #1e1e2f;
+  color: #f5f5f5;
+}
+
+.dark-mode h1,
+.dark-mode h3,
+.dark-mode .section-title,
+.dark-mode .progress-heading,
+.dark-mode li span {
+  color: #f5f5f5;
+}
+
+.dark-mode .subtitle {
+  color: #bbb;
+}
+
+.dark-mode input,
+.dark-mode select {
+  background: #303044;
+  color: white;
+  border-color: #555;
+}
+
+.dark-mode input::placeholder {
+  color: #bbb;
+}
+
+.dark-mode li {
+  background: #303044;
+}
+
+.dark-mode .due-date {
+  color: #ccc;
+}
+
+.dark-mode .stats {
+  background: #303044;
+}
+
+.dark-mode .empty {
+  color: #ccc;
+}
+
+.dark-mode .progress-bar {
+  background: #444;
+}
+
+.dark-mode .priority-summary .priority-box {
+  color: #fff;
+}
+
+.dark-mode .overdue-summary {
+  background: #542b35;
+  color: #ffaaaa;
+}
+
+@media (max-width: 480px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .task-details {
+    width: 100%;
+  }
+}
+/* Fix Dashboard headings in Dark Mode */
+
+.dark-mode .stat-card h3 {
+  color: #26334d !important;
+  font-weight: 700;
+}
+
+.dark-mode .stat-card h2 {
+  color: #172554 !important;
+  font-weight: 800;
+}
+
+/* Keep dashboard card text readable */
+
+.dark-mode .stat-card {
+  opacity: 1;
+}
+
+.dark-mode .total h3,
+.dark-mode .done h3,
+.dark-mode .pending h3 {
+  color: #26334d !important;
+}
+/* Fix Priority Overview in Dark Mode */
+
+.dark-mode .priority-summary {
+  color: #ffffff;
+}
+
+.dark-mode .priority-summary .priority-box {
+  color: #26334d !important;
+  font-weight: 700;
+}
+
+.dark-mode .section-title {
+  color: #ffffff !important;
+}
+
+/* Make priority headings readable */
+.dark-mode h3 {
+  color: #ffffff;
+}
